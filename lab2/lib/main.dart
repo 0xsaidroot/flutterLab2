@@ -3,7 +3,8 @@ import 'package:flutter/material.dart';
 void main() => runApp(const MyFirstApp());
 
 const String kSeedName = 'Said';
-const String kSeedRole = 'CS Student · Mobile & Systems';
+const String kSeedRole =
+    'Computer Science Undergraduate Student focusing on Mobile Development, Linux Systems, and Network Security';
 
 const List<String> kMyItems = [
   'Item 1: Flutter Widgets',
@@ -72,14 +73,21 @@ class ProfileCard extends StatelessWidget {
           children: [
             const CircleAvatar(radius: 26, child: Icon(Icons.person)),
             const SizedBox(width: 14),
-            Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(name, style: Theme.of(context).textTheme.titleMedium),
-                const SizedBox(height: 4),
-                Text(role, style: Theme.of(context).textTheme.bodyMedium),
-              ],
+            Expanded(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    name,
+                    style: Theme.of(context).textTheme.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 4),
+                  Text(role, style: Theme.of(context).textTheme.bodyMedium),
+                ],
+              ),
             ),
           ],
         ),
