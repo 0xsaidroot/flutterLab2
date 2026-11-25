@@ -5,6 +5,12 @@ void main() => runApp(const MyFirstApp());
 const String kSeedName = 'Said';
 const String kSeedRole = 'CS Student · Mobile & Systems';
 
+const List<String> kMyItems = [
+  'Item 1: Flutter Widgets',
+  'Item 2: Dart Collections',
+  'Item 3: Git Commits',
+];
+
 class MyFirstApp extends StatelessWidget {
   const MyFirstApp({super.key});
 
@@ -14,11 +20,34 @@ class MyFirstApp extends StatelessWidget {
       title: 'My First App',
       theme: ThemeData(colorSchemeSeed: Colors.blue, useMaterial3: true),
       home: Scaffold(
-        appBar: AppBar(title: const Text('Lab 2 · ProfileCard')),
-        body: const Center(
-          child: Padding(
-            padding: EdgeInsets.all(16),
-            child: ProfileCard(name: kSeedName, role: kSeedRole),
+        appBar: AppBar(title: const Text('Lab 2 · ListView.builder')),
+        body: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              const ProfileCard(name: kSeedName, role: kSeedRole),
+              const SizedBox(height: 16),
+              const Text(
+                'My Items',
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+              ),
+              const SizedBox(height: 8),
+
+              Expanded(
+                child: ListView.builder(
+                  itemCount: kMyItems.length,
+                  itemBuilder: (context, index) {
+                    return Card(
+                      child: ListTile(
+                        leading: CircleAvatar(child: Text('${index + 1}')),
+                        title: Text(kMyItems[index]),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ],
           ),
         ),
       ),
